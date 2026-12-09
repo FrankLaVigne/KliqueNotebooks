@@ -4,10 +4,10 @@ Dec 9, 2026 · @Frank
 
 ## Before you record
 
-Runs about six minutes at a normal pace, once the waits on Codex are cut. Screen cues are in *italics*; everything else is narration. Bracketed values are what your deployment shows, so fill them in after a dry run.
+Runs about seven minutes at a normal pace, once the waits on Codex are cut. Screen cues are in *italics*; everything else is narration. Bracketed values are what your deployment shows, so fill them in after a dry run.
 
 - [ ] Run the whole notebook once off camera. Codex's wording, its approval prompts, and the exact diff vary by version and by run, so note what yours does and narrate what's on screen, not what's in this script.
-- [ ] Launch with an approved LLM Gateway profile and leave direct OpenAI access off. If Codex asks you to sign in on camera, stop and relaunch; don't add a personal credential.
+- [ ] Launch with an approved LLM Gateway Profile. Don't select "I already have an API key in my Vault" or "Force direct OpenAI Service access." If Codex asks you to sign in on camera, stop and relaunch; don't add a personal credential.
 - [ ] Have the two prompts from 12A.3 and 12A.4 ready to paste.
 - [ ] Stay in one terminal from 12A.2 onward. The sample project is in a `mktemp` directory, and a new terminal won't know where it is.
 - [ ] Bump the terminal font size. Most of this video is terminal text.
@@ -35,15 +35,41 @@ The plan is four steps. Create a tiny throwaway Python project. Ask Codex to exp
 
 In Klique, go to Develop, then Launch an app, search for Codex, and select the card.
 
-*Launch form: Compute Resource, Codex Session Project, Model → Profile.*
+*Codex launch dialog, whole form in view.*
 
-Pick an approved compute resource and a Codex session project. Under Model, choose your approved LLM Gateway profile. I'm using [profile name]. Leave direct OpenAI access off. In this mode the app uses the profile's default model, and requests go through the gateway. If you don't have an approved profile, ask your administrator before you launch.
+This is the launch form for the Codex app. It starts a remote VS Code session with OpenAI's Codex CLI, a coding agent you run from the terminal, already configured and ready as soon as the session starts.
 
-*Start the instance. Cut to ready. Instance dashboard → Open Codex.*
+*Point at the sliders icon, top left.*
 
-Start the instance. When it's ready, open the instance dashboard and select Open Codex. That opens a remote VS Code session.
+The form opens in Simple mode, so you only see the common fields. The rest are hidden and use their defaults. This sliders icon shows or hides the advanced ones.
 
-*Remote VS Code. Open a terminal. Point at the remote indicator.*
+*Point at the three-dot menu, top right.*
+
+The three-dot menu is for administrators. It can import a configuration, export one as JSON, or show the form spec.
+
+*Session Name field.*
+
+Session Name is what appears in the instance list. Leave it blank and one is generated for you.
+
+*Compute Resource field.*
+
+Compute Resource is the queue. The Klique Orchestrator serving that queue sets up the remote environment.
+
+*Model section. Point at each option as you name it.*
+
+Then Model, where you pick one approach. "I already have an API key in my Vault" calls OpenAI directly, using an OPENAI_API_KEY stored in your User Vault. If the key isn't there, the session fails at launch. "Force direct OpenAI Service access" also calls OpenAI directly, bypassing the LLM Gateway, with a key you enter in the OpenAI API Key field. And Profile routes Codex's model calls through an LLM Gateway Profile, using that Profile's default model. Profile is required unless you choose one of the direct options.
+
+*Select the Profile. Hold.*
+
+The gateway is the default, and it's what I'm using: [profile name]. Token usage is metered and shows in the instance dashboard. Through the gateway it also appears in the AI Usage Dashboard, and admins can enforce wallet budgets and rate limits.
+
+*Click Launch. Cut to the instance dashboard: session ID and the Open Codex link.*
+
+Click Launch. The instance dashboard shows the session ID and a link that opens VS Code with Codex ready to use.
+
+So: name the session, pick a queue, choose how Codex reaches its model, and launch.
+
+*Select Open Codex. Remote VS Code opens. Open a terminal. Point at the remote indicator.*
 
 Open a terminal, and check that you're in the remote session, not on your own machine.
 
