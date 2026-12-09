@@ -49,10 +49,13 @@ EXPECTED_NOTEBOOKS = {
     '07_VSCode/07e_Run_a_Model_Bake_Off.ipynb',
     '07_VSCode/07f_Train_Stop_Restore_Continue.ipynb',
     '08_ClaudeCode/08_Running_Claude_Code.ipynb',
+    '08_ClaudeCode/08b_Running_Claude_Web_Terminal.ipynb',
     '09_ClaudeDesktop/09_Running_Claude_Desktop.ipynb',
     '10_Hermes/10a_Running_Hermes_Agent.ipynb',
     '10_Hermes/10b_Run_a_Governed_Hermes_Workflow.ipynb',
     '11_VMRemoteDesktop/11a_Running_a_Virtual_Machine_Remote_Desktop.ipynb',
+    '12_Codex/12a_Running_Codex.ipynb',
+    '13_OpenCode/13a_Running_OpenCode.ipynb',
 }
 # Built in pieces so the validator does not flag its own obsolete-path guard.
 OLD_DIRECTORIES = ('05_' + 'VSCode', '07_' + 'ClaudeCode', '08_' + 'ClaudeDesktop')
