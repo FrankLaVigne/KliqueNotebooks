@@ -36,7 +36,7 @@ This is not a vLLM tutorial. Klique runs vLLM for you; Sections 01–04 turn a m
 | 09 | [`09_ClaudeDesktop/`](09_ClaudeDesktop/09_Running_Claude_Desktop.ipynb) | Running Claude Desktop: open the hosted desktop app, try a small task, and clean up |
 | 10 | [`10_Hermes/`](10_Hermes/10a_Running_Hermes_Agent.ipynb) | Running Hermes Agent: launch the Hermes app on an LLM Gateway endpoint, explore its terminal UI, and stop the session; then [10B · Run a Governed Hermes Workflow](10_Hermes/10b_Run_a_Governed_Hermes_Workflow.ipynb), comparing pasted notes with local-file tools, evidence-cited briefs, telemetry and an optional isolated rate-limit checkpoint |
 | 11 | [`11_VMRemoteDesktop/`](11_VMRemoteDesktop/11a_Running_a_Virtual_Machine_Remote_Desktop.ipynb) | Running a Virtual Machine Remote Desktop: launch a VM with a browser desktop, inspect the machine, create a file, read the idle settings, then stop and restore |
-| 12 | [`12_Codex/`](12_Codex/12a_Running_Codex.ipynb) | Launch Klique Codex, make a small fix in a disposable repo, run tests, and check usage |
+| 12 | [`12_Codex/`](12_Codex/12a_Running_Codex.ipynb) | Launch Klique Codex on an LLM Gateway Profile, generate and verify a primes script, check token usage, then stop and restore the workspace |
 | 13 | [`13_OpenCode/`](13_OpenCode/13a_Running_OpenCode.ipynb) | Launch Klique OpenCode, direct a small coding task, and review the results |
 
 ## The Path
@@ -50,7 +50,7 @@ Model → vLLM Model Deployment → Model Endpoint → AI Application Gateway �
 
 Sections 03 and 04 build on the governed endpoint: 03 caps what it can cost, and 04 runs an agent through it.
 
-Sections 05–13 add developer sessions on managed compute. They can be taken independently of the endpoint labs; their introductory exercises do not require launching a model deployment. The sequence is [JupyterLab](05_Jupyter/05a_Running_Jupyter_Lab.ipynb) → [SSH](06_SSH/06a_Running_an_SSH_Session.ipynb) → [VS Code](07_VSCode/07a_Running_VS_Code.ipynb) → [Claude Code](08_ClaudeCode/08_Running_Claude_Code.ipynb) → [Claude Desktop](09_ClaudeDesktop/09_Running_Claude_Desktop.ipynb). Section 10 launches [Hermes Agent](10_Hermes/10a_Running_Hermes_Agent.ipynb) from Klique Applications against an LLM Gateway endpoint. Section 11 launches a [Virtual Machine Remote Desktop](11_VMRemoteDesktop/11a_Running_a_Virtual_Machine_Remote_Desktop.ipynb) for work that needs a full desktop. Section 12 introduces [Codex CLI](12_Codex/12a_Running_Codex.ipynb) with a small Git and Python exercise. Section 13 introduces [OpenCode](13_OpenCode/13a_Running_OpenCode.ipynb) as another managed coding client. You may also choose the interface you need. Section 05 retains a first-lesson launch scaffold with explicit deployment/screenshot TODOs, then adds 13 runnable, offline-first data and ML lessons. Passing local checks does not establish live Klique launch or restoration.
+Sections 05–13 add developer sessions on managed compute. They can be taken independently of the endpoint labs; their introductory exercises do not require launching a model deployment. The sequence is [JupyterLab](05_Jupyter/05a_Running_Jupyter_Lab.ipynb) → [SSH](06_SSH/06a_Running_an_SSH_Session.ipynb) → [VS Code](07_VSCode/07a_Running_VS_Code.ipynb) → [Claude Code](08_ClaudeCode/08_Running_Claude_Code.ipynb) → [Claude Desktop](09_ClaudeDesktop/09_Running_Claude_Desktop.ipynb). Section 10 launches [Hermes Agent](10_Hermes/10a_Running_Hermes_Agent.ipynb) from Klique Applications against an LLM Gateway endpoint. Section 11 launches a [Virtual Machine Remote Desktop](11_VMRemoteDesktop/11a_Running_a_Virtual_Machine_Remote_Desktop.ipynb) for work that needs a full desktop. Section 12 introduces [Codex CLI](12_Codex/12a_Running_Codex.ipynb) with a small Python exercise, a token-usage check, and a stop and restore. Section 13 introduces [OpenCode](13_OpenCode/13a_Running_OpenCode.ipynb) as another managed coding client. You may also choose the interface you need. Section 05 retains a first-lesson launch scaffold with explicit deployment/screenshot TODOs, then adds 13 runnable, offline-first data and ML lessons. Passing local checks does not establish live Klique launch or restoration.
 
 ### Explore Data in JupyterLab
 
@@ -180,7 +180,7 @@ KliqueNotebooks/
 ├── 11_VMRemoteDesktop/    # Section 11
 │   └── 11a_Running_a_Virtual_Machine_Remote_Desktop.ipynb # VM with a browser desktop, idle settings, restore
 ├── 12_Codex/              # Section 12
-│   └── 12a_Running_Codex.ipynb # Managed Codex CLI edit, test, and review
+│   └── 12a_Running_Codex.ipynb # Managed Codex CLI: generate, verify, stop, restore
 └── 13_OpenCode/           # Section 13
     └── 13a_Running_OpenCode.ipynb # Managed OpenCode coding session
 ```
