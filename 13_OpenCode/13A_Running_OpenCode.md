@@ -1,145 +1,121 @@
 # Video Script: 13A · Running OpenCode on Klique
 
-Dec 9, 2026 · @Frank
+Dec 10, 2026 · @Frank
 
 ## Before you record
 
-Runs about five minutes at a normal pace, once the wait on OpenCode is cut. Screen cues are in *italics*; everything else is narration. Bracketed values are what your deployment shows, so fill them in after a dry run.
+The script follows the 12A recording beat for beat, with OpenCode in place of Codex. Screen cues are in *italics*; everything else is narration. Bracketed values are what your deployment shows, so fill them in after a dry run.
 
-- [ ] This script uses the prime-numbers sample, not the `slug.py` exercise that notebook sections 13A.2 to 13A.4 currently describe. Update the notebook before publishing, or viewers following along will see different steps.
-- [ ] Run the sample once off camera. The reference run took about a minute and a half in Build mode; plan to cut that wait.
-- [ ] The generated code varies from run to run. The bracketed walkthrough in Part 3 matches the reference run, so narrate what's on screen if yours differs.
-- [ ] Start from a workspace with no `find_primes.py` in it, so the file on camera is the one OpenCode just wrote.
-- [ ] Launch with an approved LLM Gateway profile, direct OpenCode service access off, and no direct API key. Leave "Update OpenCode at Session Start" off.
-- [ ] Bump the terminal font size. The list of primes wraps across several lines and needs to be readable.
-- [ ] Keep off screen: keys or tokens of any kind, other people's instances, and unrelated rows in App Insights or AI Usage. The OpenCode side panel shows session cost and model; decide whether you want it in frame.
-- [ ] App Insights can lag behind the prompt. Leave a pause before Part 5, or record it as a separate take.
-- [ ] Note the values to fill in: the OpenCode version, the profile name, the model shown in the session, and what App Insights showed.
+- [ ] Token counts, cost, profile name and project name are bracketed. Read them off the screen; the 12A numbers do not carry over.
+- [ ] The prime counts are fixed: 168 under 1,000 ending at 997, and 303 under 2,000 ending at 1,999. Say them only if the script prints a count.
+- [ ] Check off camera whether the terminal opens with OpenCode already running, as Codex did. If not, type `opencode` and drop "already running" from the line.
+- [ ] Use Build mode for both prompts. Plan mode will not write the file.
+- [ ] The earlier reference run took about a minute and a half for the first prompt. Plan to cut that wait.
+- [ ] On Relaunch, the restore field is prefilled with the stopped session's ID. Leave it, or the new session starts empty.
+- [ ] Start from a workspace with no `primes` folder, so the file on camera is the one OpenCode just wrote.
+- [ ] Keep keys, other people's instances and unrelated AI Usage rows out of frame. The OpenCode side panel shows session cost and model; decide whether you want it in frame.
+- [ ] The 13A notebook has the same exercise with a longer prompt, a `~/primes-demo` Git folder and an independent count check. The video uses the shorter spoken prompts, as 12A did.
 
-Reference values from the sample run: prompt "make a python script that finds prime numbers under 1000"; OpenCode wrote `find_primes.py` in `/root/workspace`, ran it, and reported 168 primes, ending at 997; Build mode, 1m 30s.
+## Opening
 
-## Cold open and intro
+Imagine an open-source coding agent with no API key of your own that you have to manage, that you can stop and pick back up later at any time. In this video, we'll run OpenCode as a managed Klique app, have it write a small script, see what that cost in tokens, then stop the session and carry on again in a new session.
 
-*Opening animation.*
+This is Notebook 13a, Running OpenCode.
 
-In the last notebook you ran Codex as a managed app. This one is OpenCode, an open-source coding agent, run the same way. You give it one sentence, it writes a script and runs it, and then you check the result yourself.
+OpenCode is an open-source coding agent, not a model. Klique's OpenCode app gives you a browser-based VS Code session with the OpenCode CLI already installed and routed through the LLM Gateway. There's nothing to install and no provider key of your own.
 
-*Notebook 13A, title cell.*
+Okay, here's the plan. We're going to ask OpenCode to generate a script that finds prime numbers under 1,000, check the answers, then use the dashboard to see how many tokens that took. We'll stop the instance, restore the workspace in a new session, and then ask OpenCode to take the same script and modify it to look for prime numbers up to 2,000.
 
-This is notebook 13A: Running OpenCode on Klique. OpenCode is an agent, not a model. Klique runs its CLI inside a remote VS Code session, and the LLM Gateway profile you pick decides which model it talks to. You don't need a provider key or a model deployment of your own.
+## Launch the app
 
-*Highlight "Purpose."*
+*Klique web app: Apps, All apps, OpenCode card.*
 
-Three things in this video. Launch the app, have OpenCode write and run a small Python script, and find that session's usage on the instance dashboard.
+From the Klique web app, I'm going to click on Apps, All apps, and I see OpenCode. I'm going to click on that card, and I'm presented with the usual dialog. For the session name, I'll say OpenCode-Primes.
 
-## Part 1: Launch the managed app
+*Compute Resource: default. Expand the Model section.*
 
-*WebApp: Develop → OpenCode. Open the launch form.*
+For compute resource, I'm going to choose default, and I'm going to expand the Model section.
 
-In Klique, open Develop and find OpenCode. If your workspace uses the Apps catalog, it's under Agentic-AI.
+The settings here are fairly straightforward. Notice that we have the option of using an API key that I have set up in my vault. I can also force direct OpenCode service access with an API key. I'm going to leave both of those unchecked, and notice that they're unchecked by default. I'll also leave Update OpenCode at Session Start off, so we get the version that ships with the app. For the profile, I'm going to choose [rate limit fallback], and I'll click Launch.
 
-*Launch form: queue, project, session name.*
+*Cut the wait. Instance dashboard: Open OpenCode, in a new tab.*
 
-Choose an approved queue and project, and give the session a name you'll recognize. I'm using `opencode-first-run`.
+Now that this is up and running, we'll click Open OpenCode and open it in a new tab.
 
-*Model section: Profile. Point at the direct-access toggle and the update toggle.*
+## First prompt: primes up to 1,000
 
-Under Model, choose the approved profile. I'm using [profile name]. Leave direct OpenCode service access off and the API key empty, so requests go through the gateway. And leave Update OpenCode at Session Start off, so you get the version that ships with the app.
+*Remote VS Code, terminal panel. [If OpenCode isn't already running in the terminal, type `opencode`.]*
 
-*Workspace restore empty. Glance at idle shutdown and sharing. Launch.*
-
-Leave workspace restore empty for a fresh session, check the idle shutdown and sharing settings, and launch. Your form may label some of these differently.
-
-*Cut to ready. Instance dashboard → Open OpenCode.*
-
-When the instance is ready, select Open OpenCode on its dashboard. That opens remote VS Code.
-
-## Part 2: Start OpenCode
-
-*Remote VS Code. Open a terminal. Run `opencode --version`.*
-
-Open a terminal in the remote editor and check the CLI. OpenCode is [version], already installed.
-
-*Run `pwd`, then `ls`.*
-
-I'm in the session's workspace folder, [`/root/workspace`], and there's no primes script here yet.
-
-*Run `opencode`. Wait for the prompt. Point at the mode indicator.*
-
-Start OpenCode. It comes up with the model from the profile, [model name], so there's nothing to connect. This version has a Plan mode and a Build mode. I'm in Build, because I want it to write a file.
-
-## Part 3: One prompt
+When we open it up, we see that we have an instance of VS Code running in the browser, with a terminal that has OpenCode [already running]. It's using the model from the profile, so there's nothing to connect. [This version has a Plan mode and a Build mode. I'm in Build, because I want it to write a file.]
 
 *Type the prompt slowly enough to read.*
 
-The prompt is one line: make a Python script that finds prime numbers under 1000.
+So in the prompt here, I'll say: "Please make a Python script to find prime numbers up to 1,000, place it in a primes subdirectory."
 
-*Send. Cut the wait. Hold on "Wrote find_primes.py."*
+*Enter. Cut the wait. Hold on the result.*
 
-OpenCode writes a file called `find_primes.py` and shows it to me.
+All right, I hit Enter, and as you can see, it's created the subdirectory and find_primes.py, and it's already done. So let's test it out.
 
-*Scroll the code. Highlight `is_prime`.*
+*Plus sign in the terminal panel: new Bash terminal. `ls`, `cd primes`, `ls`, `python3 find_primes.py`.*
 
-[There's an `is_prime` function. It rules out anything below 2, handles 2 and the even numbers, then tries odd divisors up to the square root.]
+Next to the plus sign, I'm going to create a new terminal instance, this time in Bash. I'll do an ls to take a look at the directories, go into primes, and I see that my script is there. So I'll type python3 find_primes.py, hit Enter, and there we go. We have all the prime numbers up to 1,000, [168 of them, ending at 997].
 
-*Highlight the last three lines.*
+*Double-click find_primes.py in the Explorer.*
 
-[Then it builds the list for everything under 1000 and prints the count and the list.]
+I can double-click find_primes.py to take a look at the file, and this is the code that OpenCode has created for me.
 
-*Hold on the "Now run it" step and the command.*
+## What that cost
 
-I asked for a script, and OpenCode also ran it. Here's the command, in the workspace folder. [In this session it ran without asking. If yours asks for permission, read the command before you allow it.]
+*Instance dashboard. Hold on the token chart, then change the filter to cost.*
 
-*Hold on the output.*
+Let's go back to the dashboard to see our usage. We'll see that the token usage spiked when we asked that question, to about [N] tokens. We can change the filter to get an idea of how much that cost, and generating that script cost us approximately [N] cents.
 
-Found 168 prime numbers under 1000, from 2 up to 997. And OpenCode's summary says the same thing.
+*Scroll: input tokens, output tokens, requests, latency, CPU, GPU.*
 
-## Part 4: Verify it yourself
+Let's scroll down and see our number of input tokens, number of output tokens, and the number of requests that we made to the LLM, along with latency and other metrics regarding CPU usage. I want to point out that the queue I have this running on does not have a GPU, so that chart is going to be blank.
 
-*Exit OpenCode. Same terminal.*
+## Stop and relaunch
 
-That's the agent's account. Now I check it. Exit OpenCode, back to the shell.
+*Stop. Stop again in the confirmation dialog. Wait for Stopped.*
 
-*Run `ls`.*
+I'm going to stop this, and I'm going to click Stop once again in the confirmation dialog.
 
-One new file, `find_primes.py`. Nothing else was added.
+*Three dots, upper right: Relaunch. Keep everything the same. Relaunch.*
 
-*Run `cat find_primes.py`. Or open it in the editor.*
+Now that it's stopped, let's relaunch the instance. We'll click on these three dots in the upper right corner and choose Relaunch. We'll keep everything the same, click Relaunch to confirm, and wait for it to start up.
 
-Read the file. It's the same code OpenCode showed me, and it's short enough to follow line by line. No imports, no network calls, no file writes.
+*Cut the wait. Open OpenCode in a new tab. Show primes/find_primes.py in the Explorer.*
 
-*Run `python3 find_primes.py`. Hold on the output.*
+Now that it's up and running, we'll open it in a new tab. And once again, we see that our file is here, just the same way as we left it.
 
-Run it myself. 168 primes, ending at 997. That count is the known number of primes below 1000, so the output is right, and I didn't have to take the agent's word for it.
+## Second prompt: extend to 2,000
 
-*Hold.*
+*OpenCode prompt.*
 
-This was a new file, so the check is reading it and running it. When an agent changes existing code in a Git repository, the diff is where you look.
+So now I'm going to ask it: "Can you please extend the search to prime numbers up to 2,000?" Hit Enter.
 
-## Part 5: Check usage and stop
+*Cut the wait. New Bash terminal: `cd primes`, `python3 find_primes.py`.*
 
-*WebApp: instance dashboard → App Insights. Crop to your instance.*
+And it says the updated script is ready. So we'll add a new Bash session in the terminal, go to primes, and type python3 find_primes.py. And we'll see that now we go all the way up to 2,000. [That's 303 primes, ending at 1,999.]
 
-Back on the instance dashboard, open App Insights. [There are the LLM requests from that prompt, with input and output tokens.] One prompt was more than one model call: the agent wrote the file, ran it, and summarized.
+## Total usage
 
-*Hold on the chart.*
+*Instance dashboard, then Overview, AI Usage. Crop to your own project.*
 
-The instance's metering proxy reports this usage to the session, and because it went through the LLM Gateway, it's also in the AI Usage dashboard. If the charts are empty, don't read that as zero usage. Check the instance console, or ask your workspace owner.
+We'll go back to the dashboard, and we'll see that we've used [N] tokens this session.
 
-*Instance list → Stop. Wait for stopped status.*
+To get a better view of what our total usage is, we go to Overview, AI Usage. On the overall AI usage dashboard, we get a rough idea of how many tokens were used, [N], but that may not be just from this particular project. We can click through to see that our [project name] project, which is where this OpenCode instance is running, used about [N] tokens with about [N] invocations.
 
-Then stop the instance from Klique and wait until it shows as stopped. Closing the browser tab doesn't stop it.
+*Back to the instance. Stop. Wait for Stopped.*
+
+We'll go back to our application and stop it.
 
 ## Close
 
-*Back to the notebook, title cell.*
+So that's OpenCode on Klique.
 
-So that's OpenCode on Klique. You launched it against a gateway profile with no provider key, gave it one sentence, and got a working script. You read the file, ran it yourself, and saw the requests metered in App Insights.
+You launched it using a gateway profile without providing a key, got a working script from one prompt, and ran it to see that it did indeed work. We went back and saw what it cost to run that query.
 
-*Scroll to the README index.*
+We then stopped the session, restarted the session, and picked up right back where we left off. We then made a modification to the script, and again, we saw how many tokens were used in making that modification.
 
-OpenCode is the last of the developer-session apps in this series. The README has the full index if you want to go back to the gateway and governance labs.
-
-The notebook is in the KliqueNotebooks repo, linked in the description. See you in the next one.
-
-*Closing animation.*
+Thank you for watching, and I'll see you in the next video.
