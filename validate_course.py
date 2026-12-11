@@ -15,7 +15,11 @@ from IPython.core.inputtransformer2 import TransformerManager
 
 ROOT = Path(__file__).resolve().parent
 EXPECTED_NOTEBOOKS = {
-    '00_Orientation/00_Orientation.ipynb',
+    '00_Orientation_and_Administration/00a_Orientation.ipynb',
+    '00_Orientation_and_Administration/00b_Manage_Apps_and_Catalog_Access.ipynb',
+    '00_Orientation_and_Administration/00c_Set_Up_Queues_Agents_and_Compute.ipynb',
+    '00_Orientation_and_Administration/00d_Manage_Users_Projects_and_Keys.ipynb',
+    '00_Orientation_and_Administration/00e_Set_Gateway_Budgets_and_Limits.ipynb',
     '01_vLLM/01a_Deploy_a_Model_with_vLLM.ipynb',
     '01_vLLM/01b_Stream_and_Measure_Performance.ipynb',
     '01_vLLM/01c_Structured_Output_and_Tool_Calling.ipynb',
@@ -56,9 +60,14 @@ EXPECTED_NOTEBOOKS = {
     '11_VMRemoteDesktop/11a_Running_a_Virtual_Machine_Remote_Desktop.ipynb',
     '12_Codex/12a_Running_Codex.ipynb',
     '13_OpenCode/13a_Running_OpenCode.ipynb',
+    '14_CuratedModels/14a_Deploy_a_Curated_Model.ipynb',
+    '14_CuratedModels/14b_Deploy_Gemma.ipynb',
+    '14_CuratedModels/14c_Deploy_GLM.ipynb',
+    '14_CuratedModels/14d_Deploy_Nemotron.ipynb',
+    '14_CuratedModels/14e_Deploy_Qwen.ipynb',
 }
 # Built in pieces so the validator does not flag its own obsolete-path guard.
-OLD_DIRECTORIES = ('05_' + 'VSCode', '07_' + 'ClaudeCode', '08_' + 'ClaudeDesktop')
+OLD_DIRECTORIES = ('05_' + 'VSCode', '07_' + 'ClaudeCode', '08_' + 'ClaudeDesktop', '00_' + 'Orientation/')
 
 
 def check_links(path: Path, source: str) -> int:

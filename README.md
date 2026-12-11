@@ -11,7 +11,7 @@
 
 A hands-on guide to model endpoints and developer sessions on [Klique](https://klique.ai/docs/latest/). Deploy a model with [vLLM](https://docs.vllm.ai/), call it through the AI Application Gateway, govern its usage and cost through the LLM Gateway, and run a tool-using agent. Or start with managed JupyterLab, SSH, VS Code, Claude Code, and Claude Desktop sessions, then choose projects such as a governed playground, repository RAG, agent debugging, model evaluation, resumable training, ComfyUI, image classification, data-quality experiments, time-series forecasting, anomaly detection, or notebook reports.
 
-This is not a vLLM tutorial. Klique runs vLLM for you; Sections 01–04 turn a model name into a governed endpoint, and Sections 05–13 cover developer sessions on managed compute.
+This is not a vLLM tutorial. Klique runs vLLM for you; Sections 01–04 turn a model name into a governed endpoint, Sections 05–13 cover developer sessions on managed compute, and Section 14 deploys Klique's curated built-in models in one click. Section 00 also holds four notebooks for the administrator who prepares the workspace.
 
 <p align="center">
   <picture>
@@ -24,7 +24,7 @@ This is not a vLLM tutorial. Klique runs vLLM for you; Sections 01–04 turn a m
 
 | Section | Directory | Topic |
 |---------|-----------|-------|
-| 00 | [Orientation](00_Orientation/00_Orientation.ipynb) | Two learning paths, scope, mental model, prerequisites, and setup. Read this first. |
+| 00 | [Orientation and Administration](00_Orientation_and_Administration/00a_Orientation.ipynb) | [00a Orientation](00_Orientation_and_Administration/00a_Orientation.ipynb): two learning paths, scope, mental model, prerequisites, and setup. Read this first. For administrators: [00b](00_Orientation_and_Administration/00b_Manage_Apps_and_Catalog_Access.ipynb) apps and catalog access, [00c](00_Orientation_and_Administration/00c_Set_Up_Queues_Agents_and_Compute.ipynb) queues, agents, and compute, [00d](00_Orientation_and_Administration/00d_Manage_Users_Projects_and_Keys.ipynb) users, projects, and keys, [00e](00_Orientation_and_Administration/00e_Set_Gateway_Budgets_and_Limits.ipynb) gateway budgets and limits |
 | 01 | `01_vLLM/` | Deploy a model with vLLM on Klique, generate a gateway token, and test the endpoint. Optional follow-ons: [01b](01_vLLM/01b_Stream_and_Measure_Performance.ipynb) streaming, latency, and concurrency; [01c](01_vLLM/01c_Structured_Output_and_Tool_Calling.ipynb) JSON-schema output and tool calling; [01d](01_vLLM/01d_Tune_and_Relaunch_a_Deployment.ipynb) tuning vLLM arguments and relaunching |
 | 02 | `02_LLMGateway/` | Call an existing gateway, try [02b Simple Setup](02_LLMGateway/02b_Configure_LLM_Gateway_with_Simple_Setup.ipynb), then explore [02c Models and Routed Resources](02_LLMGateway/02c_Models_and_Routed_Resources.ipynb). 02d introduces semantic routing; its hands-on lab is planned |
 | 03 | `03_Governance/` | Read usage, price your vLLM Resource, set a request rate limit and a wallet budget, and write a client that handles each kind of rejection |
@@ -38,6 +38,7 @@ This is not a vLLM tutorial. Klique runs vLLM for you; Sections 01–04 turn a m
 | 11 | [`11_VMRemoteDesktop/`](11_VMRemoteDesktop/11a_Running_a_Virtual_Machine_Remote_Desktop.ipynb) | Running a Virtual Machine Remote Desktop: launch a VM with a browser desktop, inspect the machine, create a file, read the idle settings, then stop and restore |
 | 12 | [`12_Codex/`](12_Codex/12a_Running_Codex.ipynb) | Launch Klique Codex on an LLM Gateway Profile, generate and verify a primes script, check token usage, then stop and restore the workspace |
 | 13 | [`13_OpenCode/`](13_OpenCode/13a_Running_OpenCode.ipynb) | Launch Klique OpenCode, direct a small coding task, and review the results |
+| 14 | [`14_CuratedModels/`](14_CuratedModels/14a_Deploy_a_Curated_Model.ipynb) | Built-in model apps: [14a](14_CuratedModels/14a_Deploy_a_Curated_Model.ipynb) compares curated presets with the hand-built deployment and checks which fit your queue, then [14b Gemma](14_CuratedModels/14b_Deploy_Gemma.ipynb) (tool-calling probe), [14c GLM](14_CuratedModels/14c_Deploy_GLM.ipynb) (image-input test; needs 8 GPUs), [14d Nemotron](14_CuratedModels/14d_Deploy_Nemotron.ipynb) (complete tool call), and [14e Qwen](14_CuratedModels/14e_Deploy_Qwen.ipynb) (cost of thinking). Written from the docs; not yet run live |
 
 ## The Path
 
@@ -50,7 +51,11 @@ Model → vLLM Model Deployment → Model Endpoint → AI Application Gateway �
 
 Sections 03 and 04 build on the governed endpoint: 03 caps what it can cost, and 04 runs an agent through it.
 
-Sections 05–13 add developer sessions on managed compute. They can be taken independently of the endpoint labs; their introductory exercises do not require launching a model deployment. The sequence is [JupyterLab](05_Jupyter/05a_Running_Jupyter_Lab.ipynb) → [SSH](06_SSH/06a_Running_an_SSH_Session.ipynb) → [VS Code](07_VSCode/07a_Running_VS_Code.ipynb) → [Claude Code](08_ClaudeCode/08_Running_Claude_Code.ipynb) → [Claude Desktop](09_ClaudeDesktop/09_Running_Claude_Desktop.ipynb). Section 10 launches [Hermes Agent](10_Hermes/10a_Running_Hermes_Agent.ipynb) from Klique Applications against an LLM Gateway endpoint. Section 11 launches a [Virtual Machine Remote Desktop](11_VMRemoteDesktop/11a_Running_a_Virtual_Machine_Remote_Desktop.ipynb) for work that needs a full desktop. Section 12 introduces [Codex CLI](12_Codex/12a_Running_Codex.ipynb) with a small Python exercise, a token-usage check, and a stop and restore. Section 13 introduces [OpenCode](13_OpenCode/13a_Running_OpenCode.ipynb) as another managed coding client. You may also choose the interface you need. Section 05 retains a first-lesson launch scaffold with explicit deployment/screenshot TODOs, then adds 13 runnable, offline-first data and ML lessons. Passing local checks does not establish live Klique launch or restoration.
+Sections 05–13 add developer sessions on managed compute. They can be taken independently of the endpoint labs; their introductory exercises do not require launching a model deployment. The sequence is [JupyterLab](05_Jupyter/05a_Running_Jupyter_Lab.ipynb) → [SSH](06_SSH/06a_Running_an_SSH_Session.ipynb) → [VS Code](07_VSCode/07a_Running_VS_Code.ipynb) → [Claude Code](08_ClaudeCode/08_Running_Claude_Code.ipynb) → [Claude Desktop](09_ClaudeDesktop/09_Running_Claude_Desktop.ipynb). Section 10 launches [Hermes Agent](10_Hermes/10a_Running_Hermes_Agent.ipynb) from Klique Applications against an LLM Gateway endpoint. Section 11 launches a [Virtual Machine Remote Desktop](11_VMRemoteDesktop/11a_Running_a_Virtual_Machine_Remote_Desktop.ipynb) for work that needs a full desktop. Section 12 introduces [Codex CLI](12_Codex/12a_Running_Codex.ipynb) with a small Python exercise, a token-usage check, and a stop and restore. Section 13 introduces [OpenCode](13_OpenCode/13a_Running_OpenCode.ipynb) as another managed coding client. You may also choose the interface you need.
+
+Section 14 returns to model serving with the [built-in model apps](14_CuratedModels/14a_Deploy_a_Curated_Model.ipynb), where a tested preset replaces the recipe you copied in Section 01. It can be taken straight after 01a. Its presets need a queue with 48 GB or more of GPU memory.
+
+Section 05 retains a first-lesson launch scaffold with explicit deployment/screenshot TODOs, then adds 13 runnable, offline-first data and ML lessons. Passing local checks does not establish live Klique launch or restoration.
 
 ### Explore Data in JupyterLab
 
@@ -94,6 +99,8 @@ For the endpoint labs (Sections 01–04):
 - A Klique queue with a GPU agent, and a project you can launch into
 - A machine that can reach the model endpoint's network
 
+For Section 14, a queue whose machine meets the chosen preset's GPU requirement (48 GB or more on one GPU for most; see [14a](14_CuratedModels/14a_Deploy_a_Curated_Model.ipynb)), plus the gateway token and `requests`.
+
 For Sections 05–13, follow each notebook's app-specific prerequisites. They require permitted apps, projects, compute queues, and approved environments; the Claude and Hermes exercises also require your organization's provider/account setup.
 
 ### Setup
@@ -104,7 +111,7 @@ For Sections 05–13, follow each notebook's app-specific prerequisites. They re
    git clone https://github.com/FrankLaVigne/KliqueNotebooks.git
    ```
 
-2. Read [Orientation](00_Orientation/00_Orientation.ipynb), then choose a path. For endpoint labs, follow 01a → 02a → 02b → 02c → 03 → 04; 01b–01d are optional after 01a, 02b can be skipped if you cannot configure the gateway, and 02d is currently a concept placeholder. For developer sessions, choose an introduction in 05–13, then follow the prerequisites of any project you select. You do not need to run every section first.
+2. Read [Orientation](00_Orientation_and_Administration/00a_Orientation.ipynb), then choose a path. If you administer the workspace, do [00b–00e](00_Orientation_and_Administration/00b_Manage_Apps_and_Catalog_Access.ipynb) first. For endpoint labs, follow 01a → 02a → 02b → 02c → 03 → 04; 01b–01d are optional after 01a, 02b can be skipped if you cannot configure the gateway, and 02d is currently a concept placeholder. For developer sessions, choose an introduction in 05–13, then follow the prerequisites of any project you select. You do not need to run every section first.
 
 3. For the endpoint path, create a `.env` file in the project root in Section 1.6. The endpoint notebooks read it through `config.py`:
 
@@ -136,7 +143,12 @@ The endpoint notebooks import `requests` but do not install packages. Prepare th
 KliqueNotebooks/
 ├── config.py              # Loads .env, exposes its values, and derives KLIQUE_LLM_GATEWAY_URL
 ├── .env                   # Endpoint, token, and optional API key (not tracked in git)
-├── 00_Orientation/        # Section 00
+├── 00_Orientation_and_Administration/   # Section 00
+│   ├── 00a_Orientation.ipynb                     # Read this first
+│   ├── 00b_Manage_Apps_and_Catalog_Access.ipynb  # 00b–00e: for administrators
+│   ├── 00c_Set_Up_Queues_Agents_and_Compute.ipynb
+│   ├── 00d_Manage_Users_Projects_and_Keys.ipynb
+│   └── 00e_Set_Gateway_Budgets_and_Limits.ipynb
 ├── 01_vLLM/               # Section 01
 │   ├── 01a_Deploy_a_Model_with_vLLM.ipynb
 │   ├── 01b_Stream_and_Measure_Performance.ipynb    # Streaming, time to first token, concurrency
@@ -181,11 +193,21 @@ KliqueNotebooks/
 │   └── 11a_Running_a_Virtual_Machine_Remote_Desktop.ipynb # VM with a browser desktop, idle settings, restore
 ├── 12_Codex/              # Section 12
 │   └── 12a_Running_Codex.ipynb # Managed Codex CLI: generate, verify, stop, restore
-└── 13_OpenCode/           # Section 13
-    └── 13a_Running_OpenCode.ipynb # Managed OpenCode coding session
+├── 13_OpenCode/           # Section 13
+│   └── 13a_Running_OpenCode.ipynb # Managed OpenCode coding session
+└── 14_CuratedModels/      # Section 14
+    ├── 14a_Deploy_a_Curated_Model.ipynb  # Curated vs. your own model; which presets fit
+    ├── 14b_Deploy_Gemma.ipynb
+    ├── 14c_Deploy_GLM.ipynb
+    ├── 14d_Deploy_Nemotron.ipynb
+    ├── 14e_Deploy_Qwen.ipynb
+    ├── curated_endpoint.py               # Shared client and preset catalog for 14b–14e
+    └── test_curated_endpoint.py          # Offline tests against a local stand-in server
 ```
 
 ## Updating from Older Recordings or Checkouts
+
+Section 00 is now **Orientation and Administration**. The folder `00_Orientation/` became `00_Orientation_and_Administration/`, and the orientation notebook became `00a_Orientation.ipynb`; its content and section numbers (0.1–0.6) are unchanged, with a new 0.7 pointing to the administrator notebooks 00b–00e. Update bookmarks that point at the old path.
 
 The section order is now **05 JupyterLab, 06 SSH, 07 VS Code, 08 Claude Code, 09 Claude Desktop**. Earlier recordings may call VS Code “Section 05,” Claude Code “Section 07,” and Claude Desktop “Section 08.” Use the topic name to find the current lesson. VS Code's follow-on labs are now 07b–07f; companion script filenames and command-line options are unchanged. SSH, including 06b and its scripts, keeps its existing names.
 
@@ -193,7 +215,7 @@ Before updating an existing checkout, save or commit your own changes and separa
 
 ## Course Validation
 
-Run `python validate_course.py` in an environment with `nbformat` and `IPython` to check every notebook, local Markdown/image links, section layout, and Python/IPython cell syntax without executing cells or shell commands. Both packages are included by the Jupyter section's developer requirements. See [Jupyter support files and fresh-process offline checks](05_Jupyter/README.md) and [VS Code support files and offline checks](07_VSCode/README.md) for executable tests. Jupyter deployment checks and screenshots remain explicit TODOs.
+Run `python validate_course.py` in an environment with `nbformat` and `IPython` to check every notebook, local Markdown/image links, section layout, and Python/IPython cell syntax without executing cells or shell commands. Both packages are included by the Jupyter section's developer requirements. See [Jupyter support files and fresh-process offline checks](05_Jupyter/README.md) and [VS Code support files and offline checks](07_VSCode/README.md) for executable tests. Section 14's helper has its own offline test: from `14_CuratedModels/`, run `python -B -m unittest -v test_curated_endpoint.py`. Jupyter deployment checks and screenshots remain explicit TODOs.
 
 ## License
 
