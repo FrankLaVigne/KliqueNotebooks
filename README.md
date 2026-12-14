@@ -11,7 +11,7 @@
 
 A hands-on guide to model endpoints and developer sessions on [Klique](https://klique.ai/docs/latest/). Deploy a model with [vLLM](https://docs.vllm.ai/), call it through the AI Application Gateway, govern its usage and cost through the LLM Gateway, and run a tool-using agent. Or start with managed JupyterLab, SSH, VS Code, Claude Code, and Claude Desktop sessions, then choose projects such as a governed playground, repository RAG, agent debugging, model evaluation, resumable training, ComfyUI, image classification, data-quality experiments, time-series forecasting, anomaly detection, or notebook reports.
 
-This is not a vLLM tutorial. Klique runs vLLM for you; Sections 01–04 turn a model name into a governed endpoint, and Sections 05–13 cover developer sessions on managed compute.
+This is not a vLLM tutorial. Klique runs vLLM for you; Sections 01–04 turn a model name into a governed endpoint, Sections 05–13 cover developer sessions on managed compute, and Sections 14–16 deploy Klique's built-in Gemma, Nemotron, and Qwen models.
 
 <p align="center">
   <picture>
@@ -38,6 +38,9 @@ This is not a vLLM tutorial. Klique runs vLLM for you; Sections 01–04 turn a m
 | 11 | [`11_VMRemoteDesktop/`](11_VMRemoteDesktop/11a_Running_a_Virtual_Machine_Remote_Desktop.ipynb) | Running a Virtual Machine Remote Desktop: launch a VM with a browser desktop, inspect the machine, create a file, read the idle settings, then stop and restore |
 | 12 | [`12_Codex/`](12_Codex/12a_Running_Codex.ipynb) | Launch Klique Codex on an LLM Gateway Profile, generate and verify a primes script, check token usage, then stop and restore the workspace |
 | 13 | [`13_OpenCode/`](13_OpenCode/13a_Running_OpenCode.ipynb) | Launch Klique OpenCode, direct a small coding task, and review the results |
+| 14 | [`14_Gemma/`](14_Gemma/14a_Running_Gemma.ipynb) | Deploy a Gemma model with the built-in Gemma app, call it with `llm_test.py`, and work inside its context length |
+| 15 | [`15_Nemotron/`](15_Nemotron/15a_Running_Nemotron.ipynb) | Deploy a Nemotron model with the built-in Nemotron app and compare replies with reasoning on and off |
+| 16 | [`16_Qwen/`](16_Qwen/16a_Running_Qwen.ipynb) | Deploy a Qwen model with the built-in Qwen app and watch how its streamed reply arrives |
 
 ## The Path
 
@@ -51,6 +54,8 @@ Model → vLLM Model Deployment → Model Endpoint → AI Application Gateway �
 Sections 03 and 04 build on the governed endpoint: 03 caps what it can cost, and 04 runs an agent through it.
 
 Sections 05–13 add developer sessions on managed compute. They can be taken independently of the endpoint labs; their introductory exercises do not require launching a model deployment. The sequence is [JupyterLab](05_Jupyter/05a_Running_Jupyter_Lab.ipynb) → [SSH](06_SSH/06a_Running_an_SSH_Session.ipynb) → [VS Code](07_VSCode/07a_Running_VS_Code.ipynb) → [Claude Code](08_ClaudeCode/08_Running_Claude_Code.ipynb) → [Claude Desktop](09_ClaudeDesktop/09_Running_Claude_Desktop.ipynb). Section 10 launches [Hermes Agent](10_Hermes/10a_Running_Hermes_Agent.ipynb) from Klique Applications against an LLM Gateway endpoint. Section 11 launches a [Virtual Machine Remote Desktop](11_VMRemoteDesktop/11a_Running_a_Virtual_Machine_Remote_Desktop.ipynb) for work that needs a full desktop. Section 12 introduces [Codex CLI](12_Codex/12a_Running_Codex.ipynb) with a small Python exercise, a token-usage check, and a stop and restore. Section 13 introduces [OpenCode](13_OpenCode/13a_Running_OpenCode.ipynb) as another managed coding client. You may also choose the interface you need. Section 05 retains a first-lesson launch scaffold with explicit deployment/screenshot TODOs, then adds 13 runnable, offline-first data and ML lessons. Passing local checks does not establish live Klique launch or restoration.
+
+Sections 14–16 return to model endpoints. Each one launches a **Built-in Models** app, [Gemma](14_Gemma/14a_Running_Gemma.ipynb), [Nemotron](15_Nemotron/15a_Running_Nemotron.ipynb), or [Qwen](16_Qwen/16a_Running_Qwen.ipynb), which runs vLLM with a preset Klique has tested, so there is no recipe to copy as in Section 01. All three use the same command-line client, `llm_test.py` at the repository root, and can be taken in any order. Each needs a queue with a GPU that meets the chosen model's requirement.
 
 ### Explore Data in JupyterLab
 
@@ -94,7 +99,7 @@ For the endpoint labs (Sections 01–04):
 - A Klique queue with a GPU agent, and a project you can launch into
 - A machine that can reach the model endpoint's network
 
-For Sections 05–13, follow each notebook's app-specific prerequisites. They require permitted apps, projects, compute queues, and approved environments; the Claude and Hermes exercises also require your organization's provider/account setup.
+For Sections 05–16, follow each notebook's app-specific prerequisites. They require permitted apps, projects, compute queues, and approved environments; the Claude and Hermes exercises also require your organization's provider/account setup.
 
 ### Setup
 
@@ -104,7 +109,7 @@ For Sections 05–13, follow each notebook's app-specific prerequisites. They re
    git clone https://github.com/FrankLaVigne/KliqueNotebooks.git
    ```
 
-2. Read [Orientation](00_Orientation/00_Orientation.ipynb), then choose a path. For endpoint labs, follow 01a → 02a → 02b → 02c → 03 → 04; 01b–01d are optional after 01a, 02b can be skipped if you cannot configure the gateway, and 02d is currently a concept placeholder. For developer sessions, choose an introduction in 05–13, then follow the prerequisites of any project you select. You do not need to run every section first.
+2. Read [Orientation](00_Orientation/00_Orientation.ipynb), then choose a path. For endpoint labs, follow 01a → 02a → 02b → 02c → 03 → 04; 01b–01d are optional after 01a, 02b can be skipped if you cannot configure the gateway, and 02d is currently a concept placeholder. For developer sessions, choose an introduction in 05–13, then follow the prerequisites of any project you select. For a built-in model, choose 14, 15, or 16. You do not need to run every section first.
 
 3. For the endpoint path, create a `.env` file in the project root in Section 1.6. The endpoint notebooks read it through `config.py`:
 
@@ -135,6 +140,8 @@ The endpoint notebooks import `requests` but do not install packages. Prepare th
 ```
 KliqueNotebooks/
 ├── config.py              # Loads .env, exposes its values, and derives KLIQUE_LLM_GATEWAY_URL
+├── llm_test.py            # Sections 14–16: command-line chat client for a model endpoint (reads LLM_URL, LLM_KEY)
+├── llm_gateway_test.py    # Sections 14–16: the same client through an LLM Gateway route (reads LLM_GATEWAY_URL)
 ├── .env                   # Endpoint, token, and optional API key (not tracked in git)
 ├── 00_Orientation/        # Section 00
 ├── 01_vLLM/               # Section 01
@@ -181,8 +188,14 @@ KliqueNotebooks/
 │   └── 11a_Running_a_Virtual_Machine_Remote_Desktop.ipynb # VM with a browser desktop, idle settings, restore
 ├── 12_Codex/              # Section 12
 │   └── 12a_Running_Codex.ipynb # Managed Codex CLI: generate, verify, stop, restore
-└── 13_OpenCode/           # Section 13
-    └── 13a_Running_OpenCode.ipynb # Managed OpenCode coding session
+├── 13_OpenCode/           # Section 13
+│   └── 13a_Running_OpenCode.ipynb # Managed OpenCode coding session
+├── 14_Gemma/              # Section 14
+│   └── 14a_Running_Gemma.ipynb    # Built-in Gemma app, llm_test.py, context length
+├── 15_Nemotron/           # Section 15
+│   └── 15a_Running_Nemotron.ipynb # Built-in Nemotron app, reasoning on and off
+└── 16_Qwen/               # Section 16
+    └── 16a_Running_Qwen.ipynb     # Built-in Qwen app, streamed replies
 ```
 
 ## Updating from Older Recordings or Checkouts

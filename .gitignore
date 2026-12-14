@@ -1,5 +1,8 @@
 # Secrets: holds KLIQUE_GATEWAY_TOKEN
 .env*
+# Optional key files read by llm_test.py and llm_gateway_test.py (Sections 14-16)
+key.txt
+gateway_key.txt
 
 # Jupyter
 .ipynb_checkpoints/
