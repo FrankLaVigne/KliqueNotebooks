@@ -59,6 +59,10 @@ EXPECTED_NOTEBOOKS = {
     '14_Gemma/14a_Running_Gemma.ipynb',
     '15_Nemotron/15a_Running_Nemotron.ipynb',
     '16_Qwen/16a_Running_Qwen.ipynb',
+    '17_CloudBursting/17a_Cloud_Bursting_Overview.ipynb',
+    '17_CloudBursting/17b_Cloud_Bursting_with_AWS.ipynb',
+    '17_CloudBursting/17c_Cloud_Bursting_with_GCP.ipynb',
+    '17_CloudBursting/17d_Cloud_Bursting_with_Azure.ipynb',
 }
 # Built in pieces so the validator does not flag its own obsolete-path guard.
 OLD_DIRECTORIES = ('05_' + 'VSCode', '07_' + 'ClaudeCode', '08_' + 'ClaudeDesktop')

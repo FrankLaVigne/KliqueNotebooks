@@ -11,7 +11,7 @@
 
 A hands-on guide to model endpoints and developer sessions on [Klique](https://klique.ai/docs/latest/). Deploy a model with [vLLM](https://docs.vllm.ai/), call it through the AI Application Gateway, govern its usage and cost through the LLM Gateway, and run a tool-using agent. Or start with managed JupyterLab, SSH, VS Code, Claude Code, and Claude Desktop sessions, then choose projects such as a governed playground, repository RAG, agent debugging, model evaluation, resumable training, ComfyUI, image classification, data-quality experiments, time-series forecasting, anomaly detection, or notebook reports.
 
-This is not a vLLM tutorial. Klique runs vLLM for you; Sections 01–04 turn a model name into a governed endpoint, Sections 05–13 cover developer sessions on managed compute, and Sections 14–16 deploy Klique's built-in Gemma, Nemotron, and Qwen models.
+This is not a vLLM tutorial. Klique runs vLLM for you; Sections 01–04 turn a model name into a governed endpoint, Sections 05–13 cover developer sessions on managed compute, Sections 14–16 deploy Klique's built-in Gemma, Nemotron, and Qwen models, and Section 17 is a planned Cloud Bursting section that currently holds skeleton notebooks only.
 
 <p align="center">
   <picture>
@@ -41,6 +41,7 @@ This is not a vLLM tutorial. Klique runs vLLM for you; Sections 01–04 turn a m
 | 14 | [`14_Gemma/`](14_Gemma/14a_Running_Gemma.ipynb) | Deploy a Gemma model with the built-in Gemma app, call it with `llm_test.py`, and work inside its context length |
 | 15 | [`15_Nemotron/`](15_Nemotron/15a_Running_Nemotron.ipynb) | Deploy a Nemotron model with the built-in Nemotron app and compare replies with reasoning on and off |
 | 16 | [`16_Qwen/`](16_Qwen/16a_Running_Qwen.ipynb) | Deploy a Qwen model with the built-in Qwen app and watch how its streamed reply arrives |
+| 17 | [`17_CloudBursting/`](17_CloudBursting/17a_Cloud_Bursting_Overview.ipynb) | **Planned; skeleton notebooks only.** [17A](17_CloudBursting/17a_Cloud_Bursting_Overview.ipynb) provider-neutral overview, separating connecting cloud workers from automatically bursting workloads to cloud capacity; [17B](17_CloudBursting/17b_Cloud_Bursting_with_AWS.ipynb) AWS; [17C](17_CloudBursting/17c_Cloud_Bursting_with_GCP.ipynb) GCP; [17D](17_CloudBursting/17d_Cloud_Bursting_with_Azure.ipynb) Azure, planned and unverified. No provider workflow has been tested yet |
 
 ## The Path
 
@@ -56,6 +57,8 @@ Sections 03 and 04 build on the governed endpoint: 03 caps what it can cost, and
 Sections 05–13 add developer sessions on managed compute. They can be taken independently of the endpoint labs; their introductory exercises do not require launching a model deployment. The sequence is [JupyterLab](05_Jupyter/05a_Running_Jupyter_Lab.ipynb) → [SSH](06_SSH/06a_Running_an_SSH_Session.ipynb) → [VS Code](07_VSCode/07a_Running_VS_Code.ipynb) → [Claude Code](08_ClaudeCode/08_Running_Claude_Code.ipynb) → [Claude Desktop](09_ClaudeDesktop/09_Running_Claude_Desktop.ipynb). Section 10 launches [Hermes Agent](10_Hermes/10a_Running_Hermes_Agent.ipynb) from Klique Applications against an LLM Gateway endpoint. Section 11 launches a [Virtual Machine Remote Desktop](11_VMRemoteDesktop/11a_Running_a_Virtual_Machine_Remote_Desktop.ipynb) for work that needs a full desktop. Section 12 introduces [Codex CLI](12_Codex/12a_Running_Codex.ipynb) with a small Python exercise, a token-usage check, and a stop and restore. Section 13 introduces [OpenCode](13_OpenCode/13a_Running_OpenCode.ipynb) as another managed coding client. You may also choose the interface you need. Section 05 retains a first-lesson launch scaffold with explicit deployment/screenshot TODOs, then adds 13 runnable, offline-first data and ML lessons. Passing local checks does not establish live Klique launch or restoration.
 
 Sections 14–16 return to model endpoints. Each one launches a **Built-in Models** app, [Gemma](14_Gemma/14a_Running_Gemma.ipynb), [Nemotron](15_Nemotron/15a_Running_Nemotron.ipynb), or [Qwen](16_Qwen/16a_Running_Qwen.ipynb), which runs vLLM with a preset Klique has tested, so there is no recipe to copy as in Section 01. All three use the same command-line client, `llm_test.py` at the repository root, and can be taken in any order. Each needs a queue with a GPU that meets the chosen model's requirement.
+
+Section 17 is a planned section on cloud capacity. Its four notebooks are skeletons with a title, purpose, and TODOs: a provider-neutral [overview](17_CloudBursting/17a_Cloud_Bursting_Overview.ipynb), then [AWS](17_CloudBursting/17b_Cloud_Bursting_with_AWS.ipynb), [GCP](17_CloudBursting/17c_Cloud_Bursting_with_GCP.ipynb), and [Azure](17_CloudBursting/17d_Cloud_Bursting_with_Azure.ipynb). They contain no setup steps. Connecting cloud workers is not the same as automatically bursting workloads to cloud capacity, and the overview does not claim the second is supported. Azure support is unverified.
 
 ### Explore Data in JupyterLab
 
@@ -109,7 +112,7 @@ For Sections 05–16, follow each notebook's app-specific prerequisites. They re
    git clone https://github.com/FrankLaVigne/KliqueNotebooks.git
    ```
 
-2. Read [Orientation](00_Orientation/00_Orientation.ipynb), then choose a path. For endpoint labs, follow 01a → 02a → 02b → 02c → 03 → 04; 01b–01d are optional after 01a, 02b can be skipped if you cannot configure the gateway, and 02d is currently a concept placeholder. For developer sessions, choose an introduction in 05–13, then follow the prerequisites of any project you select. For a built-in model, choose 14, 15, or 16. You do not need to run every section first.
+2. Read [Orientation](00_Orientation/00_Orientation.ipynb), then choose a path. For endpoint labs, follow 01a → 02a → 02b → 02c → 03 → 04; 01b–01d are optional after 01a, 02b can be skipped if you cannot configure the gateway, and 02d is currently a concept placeholder. For developer sessions, choose an introduction in 05–13, then follow the prerequisites of any project you select. For a built-in model, choose 14, 15, or 16. Section 17 has no runnable steps yet. You do not need to run every section first.
 
 3. For the endpoint path, create a `.env` file in the project root in Section 1.6. The endpoint notebooks read it through `config.py`:
 
@@ -194,8 +197,13 @@ KliqueNotebooks/
 │   └── 14a_Running_Gemma.ipynb    # Built-in Gemma app, llm_test.py, context length
 ├── 15_Nemotron/           # Section 15
 │   └── 15a_Running_Nemotron.ipynb # Built-in Nemotron app, reasoning on and off
-└── 16_Qwen/               # Section 16
-    └── 16a_Running_Qwen.ipynb     # Built-in Qwen app, streamed replies
+├── 16_Qwen/               # Section 16
+│   └── 16a_Running_Qwen.ipynb     # Built-in Qwen app, streamed replies
+└── 17_CloudBursting/      # Section 17 (planned; skeletons only)
+    ├── 17a_Cloud_Bursting_Overview.ipynb    # Provider-neutral terms: workers, autoscaling, bursting
+    ├── 17b_Cloud_Bursting_with_AWS.ipynb    # Skeleton: title, purpose, TODOs
+    ├── 17c_Cloud_Bursting_with_GCP.ipynb    # Skeleton: title, purpose, TODOs
+    └── 17d_Cloud_Bursting_with_Azure.ipynb  # Planned, unverified
 ```
 
 ## Updating from Older Recordings or Checkouts
